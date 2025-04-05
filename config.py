@@ -4,6 +4,7 @@ display_height = 500
 
 #camera
 
+
 #platform
 PLATFORM_WIDTH = 32
 PLATFORM_HEIGHT = 32
@@ -13,8 +14,8 @@ PLATFORM_COLOR = "#FF6262"
 startkordx = 250
 startkordy = display_height - 150
 MOVE_SPEED = 7
-wight = 64  # Ширина спрайта
-height = 64  # Высота спрайта
+wight = 22
+height = 32
 COLOR =  "#888888"
 # player dash
 MOVE_EXTRA_SPEED = 2.5
