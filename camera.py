@@ -17,9 +17,4 @@ def camera_configure(camera, target_rect):
     _, _, w, h = camera
     l, t = -l + display_wight / 2, -t + display_height / 2
 
-    l = min(0, l)  # Не движемся дальше левой границы
-    l = max(-(w - display_wight), l)  # Не движемся дальше правой границы
-    t = max(-(h - display_height), t)  # Не движемся дальше нижней границы
-    t = min(0, t)  # Не движемся дальше верхней границы
-
     return Rect(l, t, w, h)
