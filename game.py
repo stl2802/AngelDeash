@@ -12,10 +12,10 @@ from stun import StunController
 
 
 class GameEngine:
-    def __init__(self, screen):
+    def __init__(self, screen, bg = "tilesets/map/backgrounds/efd1b583bf12df4eafe0ae3bc738659eb8c64f28.png"):
         self.screen = screen
         self.viewport = pygame.Surface((display_wight, display_height))
-        self.bg = pygame.image.load("img/bg.jpg").convert()
+        self.bg = pygame.image.load(bg).convert()
 
         self.entities = pygame.sprite.Group()
         self.platforms = []
@@ -203,7 +203,12 @@ class GameEngine:
                     self.transition(self.next_level)
 
             # рендер
-            self.viewport.blit(self.bg, (0, 0))
+            self.viewport.fill((0, 0, 0))
+            bg_x = self.camera.state.x % self.bg.get_width() - self.bg.get_width()
+            bg_y = self.camera.state.y % self.bg.get_height() - self.bg.get_height()
+            for x in range(bg_x, display_wight, self.bg.get_width()):
+                for y in range(bg_y, display_height, self.bg.get_height()):
+                    self.viewport.blit(self.bg, (x, y))
             for e in self.entities:
                 self.viewport.blit(e.image, self.camera.apply(e))
 

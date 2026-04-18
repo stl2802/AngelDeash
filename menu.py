@@ -1,15 +1,12 @@
 import pygame
 import sys
 from main import main
-from config import background_layers
+from config import background_layers, WINDOW_WIDTH, WINDOW_HEIGHT
 
 # Инициализация Pygame
 pygame.init()
 timer = pygame.time.Clock()
 
-# Установка размеров окна
-WINDOW_WIDTH = 800
-WINDOW_HEIGHT = 600
 window = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
 pygame.display.set_caption('Angel Deash')
 
@@ -31,17 +28,15 @@ for i in background_layers:
 
 class ParallaxLayer:
     def __init__(self, image, speed):
-        self.image = image
+        self.image = pygame.transform.scale(image, (WINDOW_WIDTH, WINDOW_HEIGHT))
         self.speed = speed
-        self.width = self.image.get_width()
-
+        self.width = WINDOW_WIDTH
         self.x1 = 0
         self.x2 = self.width
 
     def update(self):
         self.x1 -= self.speed
         self.x2 -= self.speed
-
         if self.x1 <= -self.width:
             self.x1 = self.x2 + self.width
         if self.x2 <= -self.width:
@@ -89,24 +84,19 @@ def show_menu():
                     pygame.quit()
                     sys.exit()
 
-        window.fill(WHITE)
+        # сначала фон
+        for layer in layers:
+            layer.update()
+            layer.draw(window)
 
-        # Отрисовка заголовка меню
-        draw_text(window, 'Engel Deash', font, BLACK, WINDOW_WIDTH // 2 - 150, 100)
+        # потом текст и кнопки поверх
+        draw_text(window, 'Engel Deash', font, WHITE, WINDOW_WIDTH // 2 - 150, 100)
 
-        # Определение кнопок меню
         start_button = pygame.Rect(WINDOW_WIDTH // 2 - 110, 250, 230, 60)
         quit_button = pygame.Rect(WINDOW_WIDTH // 2 - 100, 350, 200, 50)
 
-        # Отрисовка кнопок меню
-        draw_button(window, 'Начать игру', button_font, BLACK, start_button, BLACK)
-        draw_button(window, 'Выйти', button_font, BLACK, quit_button, BLACK)
-
-        # Обновляем и рисуем фон только в меню
-        for layer in layers:
-            layer.update()
-        for layer in layers:
-            layer.draw(window)
+        draw_button(window, 'Начать игру', button_font, WHITE, start_button, WHITE)
+        draw_button(window, 'Выйти', button_font, WHITE, quit_button, WHITE)
 
         pygame.display.update()
         timer.tick(60)

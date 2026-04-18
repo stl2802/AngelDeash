@@ -123,3 +123,16 @@ ANIMATION_PLATFORM_DEFOULTCHEST = [
 #gravitation
 JUMP_POWER = 10
 GRAVITY = 0.35
+
+# размер окна
+# только квадратные — без артефактов (viewport 500x500 = 1:1)
+WINDOW_SIZES = [
+    (500, 500),
+    (600, 600),
+    (700, 700),
+    (800, 800),
+    (900, 900),
+    (1000, 1000),
+    (1080, 1080),
+]
+WINDOW_WIDTH, WINDOW_HEIGHT = WINDOW_SIZES[1]  # меняй индекс для выбора размера

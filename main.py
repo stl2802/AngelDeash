@@ -1,8 +1,5 @@
 import pygame
-from config import display_wight, display_height
-
-WINDOW_WIDTH = 1080
-WINDOW_HEIGHT = 1080
+from config import display_wight, display_height, WINDOW_WIDTH, WINDOW_HEIGHT
 
 
 def main():

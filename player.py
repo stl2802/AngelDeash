@@ -18,10 +18,12 @@ class Player(sprite.Sprite):
         self.onGround = False
         self.speed = MOVE_SPEED
 
-        self.attack_cooldown = 5
+        self.attack_cooldown = 500
         self.damage = ATACK
-        self.last_attack_time = 500
+        self.last_attack_time = -500
         self.is_attacking = False
+        self.attack_duration = 200  # мс — длительность лока атаки
+        self.attack_start_time = 0
 
         self.hp = 10
 
@@ -125,12 +127,19 @@ class Player(sprite.Sprite):
         monster.hit(self.damage)
 
     def try_attack(self, current_time, monster):
+        if self.is_attacking:
+            return
+        if current_time - self.last_attack_time < self.attack_cooldown:
+            return
         self.is_attacking = True
-        if monster.rect.colliderect(self.rect.inflate(200, 200)):
-            if current_time - self.last_attack_time >= self.attack_cooldown:
-                if self.closely_monster_position(monster) < 100:
-                    self.attack(monster)
-                    self.last_attack_time = current_time
+        self.attack_start_time = current_time
+        self.last_attack_time = current_time
+        self.boltAnimAttack._finished = False
+        self.boltAnimAttack._current = 0
+        self.boltAnimAttack._elapsed = 0
+        self.boltAnimAttack.play(loop=False)
+        if self.closely_monster_position(monster) < 100:
+            self.attack(monster)
 
     def try_dash(self, current_time, monsters):
         if self.is_dashing:
@@ -176,8 +185,14 @@ class Player(sprite.Sprite):
         if self.is_attacking:
             self.image.fill(Color(COLOR))
             self.boltAnimAttack.blit(self.image, (0, 0))
-            if self.boltAnimAttack.isFinished():
+            if current_time - self.attack_start_time >= self.attack_duration:
                 self.is_attacking = False
+            if not self.onGround:
+                self.yvel += GRAVITY
+            self.onGround = False
+            self.rect.y += self.yvel
+            self.collide(0, self.yvel, platforms)
+            return
 
         if left:
             self.facing = -1
