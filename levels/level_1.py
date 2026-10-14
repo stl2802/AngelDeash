@@ -26,8 +26,7 @@ def init(engine):
 def run(screen):
     """Точка входа — вызывается из main.py."""
     from game import GameEngine
-    from levels.level_3 import run as newLevel_3
     engine = GameEngine(screen)
     engine.on_init = init
-    engine.next_level = newLevel_3
+    engine.next_level = run
     engine.run()
